@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+mlruns/
+.dvc/cache/
+artefacts/
+data/raw/
+data/clean/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/

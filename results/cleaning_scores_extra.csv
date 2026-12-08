@@ -1,0 +1,13 @@
+metric,value
+lead_time_mae_imputed_days,0.27
+lead_time_n_imputed,158.0
+lead_time_median_abs_err_days,0.0
+lead_time_mae_po_sku_days,0.24
+lead_time_n_po_sku,156.0
+lead_time_mae_po_supplier_days,3.0
+lead_time_n_po_supplier,2.0
+dup_pairs_truth,40.0
+dup_pairs_found,40.0
+dup_pairs_true_positives,40.0
+dup_pair_precision,1.0
+dup_pair_recall,1.0

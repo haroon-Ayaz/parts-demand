@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parts-demand"
+version = "0.1.0"
+description = "Messy ERP export in, trusted reorder recommendations out."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "pyarrow>=15",
+  "pandera>=0.20",
+  "rapidfuzz>=3.6",
+  "statsforecast>=1.7",
+  "lightgbm>=4.3",
+  "scikit-learn>=1.4",
+  "streamlit>=1.35",
+  "duckdb>=1.0",
+  "plotly>=5.20",
+  "matplotlib>=3.8",
+  "mlflow>=2.12",
+  "dvc>=3.50",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Multi-line f-strings inside lists are intentional (dashboard explanation text).
+ignore = ["ISC004"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "data", "app"]

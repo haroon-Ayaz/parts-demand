@@ -1,0 +1,3 @@
+policy,group_type,group,n_series,stockout_days,fill_rate,stockout_days_after_warmup,fill_rate_after_warmup,warmup_stockout_share,avg_stock_value,avg_stock_units,orders_placed,units_ordered,lost_units,fallback_reviews
+model,overall,all,5945,21687,0.876744104024618,3019,0.9602072027044909,0.860792179646793,16324730.752857143,438971.5054945055,20523,1661263.0,195703.0,436
+naive,overall,all,5945,58558,0.7089542744640623,38423,0.7446494688871451,0.3438471259264319,10859733.71521978,296977.9285714286,14559,1215367.0,462116.0,0

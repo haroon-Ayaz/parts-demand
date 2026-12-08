@@ -1,0 +1,13 @@
+site,urgency,n_series,n_orders,order_value
+GB-NORTH,ok,1265,0,0.0
+GB-NORTH,order now,454,454,2136955.5
+GB-NORTH,order this week,281,281,550803.19
+GB-SOUTH,ok,1364,0,0.0
+GB-SOUTH,order now,376,376,1504702.68
+GB-SOUTH,order this week,260,260,630360.84
+IE-EAST,ok,1526,0,0.0
+IE-EAST,order now,274,274,742997.72
+IE-EAST,order this week,200,200,379141.17
+ALL,ok,4155,0,0.0
+ALL,order now,1104,1104,4384655.9
+ALL,order this week,741,741,1560305.2

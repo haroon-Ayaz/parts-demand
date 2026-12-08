@@ -1,0 +1,11 @@
+fault_type,n_truth,n_flagged,true_positives,precision,recall,n_reachable,recall_reachable,note
+duplicate_line,17911,17911,17911,1.0,1.0,17911,1.0,"truth key is the copy's line_id; the lowest line_id is kept, so the copy is dropped"
+duplicate_sku,40,40,40,1.0,1.0,40,1.0,duplicates found by text + size + cost + lead-time + sales-overlap gates
+late_receipt,6458,6121,6121,1.0,0.9478,6458,0.9478,late = first receipt > order + lead time + 14-day grace; truth is +2-6 weeks
+missing_lead_time,163,158,158,1.0,0.9693,158,1.0,"blank lead times on duplicate SKUs are discarded with the duplicate, so they are not reachable; recall_reachable excludes them"
+negative_stock,4774,4774,4774,1.0,1.0,4774,1.0,clipped to 0 per snapshot row
+partial_delivery,7568,7568,7568,1.0,1.0,7568,1.0,2+ receipt rows per po_id
+return_negative_qty,26867,26867,26867,1.0,1.0,26867,1.0,returns separated by qty < 0
+snapshot_gap,19094,18863,18863,1.0,0.9879,19094,0.9879,only gaps inside each series' first..last snapshot range are detectable
+uom_box,55351,55351,55351,1.0,1.0,55351,1.0,every BOX10 line is converted; truth counts only the seeded BOX10 lines
+uom_dirty_label,51842,51842,51842,1.0,1.0,51842,1.0,any label not already 'EA'/'BOX10' is flagged

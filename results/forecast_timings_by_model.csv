@@ -1,0 +1,6 @@
+model,seconds_summed_over_origins
+seasonal_naive,235.7
+ets,981.6
+croston,96.4
+tsb,95.1
+lgbm,705.6

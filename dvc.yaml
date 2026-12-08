@@ -1,0 +1,90 @@
+stages:
+  generate:
+    cmd: .venv/bin/python -m data.generate
+    deps:
+      - data/generate.py
+      - src/config.py
+    outs:
+      - data/raw
+      - data/ground_truth
+
+  clean:
+    cmd: .venv/bin/python -m src.clean && .venv/bin/python -m src.clean.score
+    deps:
+      - src/clean
+      - src/config.py
+      - data/raw
+      - data/ground_truth
+    outs:
+      - data/clean
+    metrics:
+      - results/cleaning_scores.csv:
+          cache: false
+
+  classify:
+    cmd: .venv/bin/python -m src.classify
+    deps:
+      - src/classify.py
+      - src/config.py
+      - data/clean
+      - data/ground_truth
+    outs:
+      - artefacts/classes_backtest.parquet
+      - artefacts/classes_live.parquet
+    metrics:
+      - results/class_summary.csv:
+          cache: false
+      - results/class_vs_truth.csv:
+          cache: false
+
+  forecast:
+    cmd: .venv/bin/python -m src.forecast
+    deps:
+      - src/forecast
+      - src/config.py
+      - data/clean
+      - artefacts/classes_backtest.parquet
+      - artefacts/classes_live.parquet
+    outs:
+      - artefacts/forecasts_backtest.parquet
+      - artefacts/forecasts_live.parquet
+      - results/routing.csv:
+          cache: false
+      - mlruns:
+          cache: false
+    metrics:
+      - results/forecast_metrics_by_class.csv:
+          cache: false
+      - results/forecast_metrics_overall.csv:
+          cache: false
+
+  recommend:
+    cmd: .venv/bin/python -m src.recommend
+    deps:
+      - src/recommend.py
+      - src/config.py
+      - data/clean
+      - artefacts/forecasts_live.parquet
+    outs:
+      - artefacts/recommendations_live.parquet
+      - results/recommendations_live_top50.csv:
+          cache: false
+
+  backtest:
+    cmd: .venv/bin/python -m src.backtest
+    deps:
+      - src/backtest.py
+      - src/config.py
+      - data/clean
+      - artefacts/forecasts_backtest.parquet
+      - results/routing.csv
+    outs:
+      - results/fig_backtest_*.png:
+          cache: false
+    metrics:
+      - results/backtest_headline.json:
+          cache: false
+      - results/backtest_summary.csv:
+          cache: false
+      - results/backtest_by_class.csv:
+          cache: false
